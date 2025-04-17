@@ -1,0 +1,50 @@
+# ==========================================================================
+# AI Browser Commander - root .gitignore
+# ==========================================================================
+
+# ---- Node / Next.js (frontend) ----
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- Python (backend) ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- Databases (SQLite default lives in backend/) ----
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- Environment files (never commit secrets) ----
+.env
+.env.*
+!.env.example
+.env.local
+!.env.local.example
+
+# ---- Generated artifacts ----
+backend/app/static/shots/
+*.log
+
+# ---- OS / editor cruft ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.codex-create-history.ps1
