@@ -1,0 +1,25 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- Local SQLite database (zero-config default) ----
+*.db
+*.sqlite
+*.sqlite3
+ai_browser_commander.db
+
+# ---- Environment ----
+.env
+!.env.example
+
+# ---- Generated screenshots from the Playwright runner ----
+app/static/shots/
