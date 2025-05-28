@@ -1,0 +1,62 @@
+# ==========================================================================
+# AI Browser Commander - docker-compose
+# --------------------------------------------------------------------------
+# This file is OPTIONAL. The app runs zero-config on SQLite by default.
+# Bring this up ONLY if you want to develop against PostgreSQL.
+#
+#   docker compose up -d        # start Postgres (and optional Redis)
+#   docker compose down         # stop
+#   docker compose down -v      # stop and wipe the data volume
+#
+# After the db is healthy, point the backend at it by setting (in backend/.env):
+#
+#   DATABASE_URL=postgresql+psycopg://commander:commander@localhost:5432/commander
+#
+# The backend uses SQLAlchemy + psycopg (v3); the "postgresql+psycopg" driver
+# string is what app/db/session.py expects.
+# ==========================================================================
+
+services:
+  db:
+    image: postgres:16
+    container_name: abc_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: commander
+      POSTGRES_PASSWORD: commander
+      POSTGRES_DB: commander
+    ports:
+      - "5432:5432"
+    volumes:
+      - abc_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # pg_isready returns 0 once the server is accepting connections.
+      test: ["CMD-SHELL", "pg_isready -U commander -d commander"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # ------------------------------------------------------------------------
+  # OPTIONAL: Redis. Not required by the current app, but provided as a hook
+  # for future work (background job queues, rate limiting, websocket fan-out
+  # across multiple backend processes, caching). Uncomment to enable.
+  # Matching env for the backend would be e.g. REDIS_URL=redis://localhost:6379/0
+  # ------------------------------------------------------------------------
+  # redis:
+  #   image: redis:7
+  #   container_name: abc_redis
+  #   restart: unless-stopped
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - abc_redisdata:/data
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 10
+
+volumes:
+  abc_pgdata:
+  # abc_redisdata:
